@@ -1,0 +1,42 @@
+Shipment Simulator — Unmanaged package (metadata)
+==================================================
+
+This project is packaged as Salesforce metadata. Colleagues can install it by deploying
+the contents of `force-app/` into their org (sandbox first is recommended).
+
+Option A — Deploy from this repo (simplest)
+--------------------------------------------
+Prerequisites: Salesforce CLI (`sf`) and an authorized org.
+
+  cd "/path/to/Shipment Simulator"
+  sf project deploy start --source-dir force-app --target-org YOUR_ORG_ALIAS
+
+Option B — Deploy using the manifest (same components, explicit list)
+---------------------------------------------------------------------
+  sf project deploy start --manifest manifest/package.xml --target-org YOUR_ORG_ALIAS
+
+What gets installed (see manifest/package.xml)
+----------------------------------------------
+  - LWC: shipmentStatusSimulator
+  - Apex: ShipmentSimulatorController, ShipmentSimulatorControllerTest
+  - Case custom field: Shipment_Tracking_Number__c
+  - Profile: Admin (field-level access for the tracking field only; merges with existing Admin profile settings)
+
+Optional — ZIP for Metadata API–style tools
+-------------------------------------------
+Some teams use a converted MDAPI folder + ZIP for Workbench or internal pipelines:
+
+  sf project convert source --root-dir force-app --output-dir build/mdapi
+  (Then zip the `build/mdapi` folder contents so `package.xml` is at the root of the ZIP.)
+
+After install
+-------------
+  - Add the component to a Case Lightning record page in App Builder.
+  - Confirm the Case “Send Email” quick action exists and is named Case.SendEmail (or set the component property).
+  - Run Apex test ShipmentSimulatorControllerTest in the target org.
+
+Removing Admin from the package
+-------------------------------
+If you prefer not to deploy profile metadata, delete the <types> block for Profile from
+manifest/package.xml and set field-level security for Shipment_Tracking_Number__c manually
+(or use a permission set).

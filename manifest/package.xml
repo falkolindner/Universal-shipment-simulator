@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>ShipmentSimulatorController</members>
+        <members>ShipmentSimulatorControllerTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>Case.Shipment_Tracking_Number__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>shipmentStatusSimulator</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <types>
+        <members>Admin</members>
+        <name>Profile</name>
+    </types>
+    <version>59.0</version>
+</Package>

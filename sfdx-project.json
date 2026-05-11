@@ -1,0 +1,20 @@
+{
+  "packageDirectories": [
+    {
+      "versionName": "ver 0.1",
+      "versionNumber": "0.1.0.NEXT",
+      "path": "force-app",
+      "default": true,
+      "package": "ShipmentSimulatorUnlocked",
+      "versionDescription": ""
+    }
+  ],
+  "name": "Shipment Simulator",
+  "namespace": "",
+  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sourceApiVersion": "59.0",
+  "packageAliases": {
+    "ShipmentSimulatorUnlocked": "0HoKB000000Gmb20AC",
+    "ShipmentSimulatorUnlocked@0.1.0-1": "04tKB000000xZJUYA2"
+  }
+}

@@ -1,0 +1,11 @@
+# Salesforce
+.sfdx/
+.localdevserver/
+**/__pycache__/
+*.log
+
+# OS
+.DS_Store
+
+# Local MDAPI / zip build output
+build/

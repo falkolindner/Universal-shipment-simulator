@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Shipment Status Simulator</masterLabel>
+    <description>Simulates carrier shipment status for Case records with configurable scenario, route preview, and tracking. Add this component to a Case Lightning record page in App Builder.</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <objects>
+                <object>Case</object>
+            </objects>
+            <supportedFormFactors>
+                <supportedFormFactor type="Large" />
+                <supportedFormFactor type="Small" />
+            </supportedFormFactors>
+            <property name="scenario" type="String" label="Scenario" datasource="DELAYED,LOST,IN_TRANSIT,DELIVERED,CUSTOMS_HOLD" default="IN_TRANSIT" />
+            <property name="carrierName" type="String" label="Carrier display name" default="DHL" />
+            <property name="originLabel" type="String" label="Start label" default="Origin hub" />
+            <property name="originCity" type="String" label="Start city" default="Leipzig" />
+            <property name="stepDelayMs" type="String" label="Step delay (ms)" default="650" description="Delay between simulated API steps in milliseconds." />
+            <property name="logoPreset" type="String" label="Logo preset" datasource="None,DHL,UPS,Rhenus,Generic" default="DHL" />
+            <property name="logoUrl" type="String" label="Logo image URL (optional)" description="HTTPS image URL; add the domain under CSP Trusted Sites if required." />
+            <property name="demoTrackingNumber" type="String" label="Demo tracking (fallback)" description="Used when Case Shipment Tracking Number is empty." />
+            <property name="delayReasonCategory" type="String" label="Delay reason (Delayed scenario)" datasource="STRIKE,LABOR_DISPUTE,TRAFFIC,WEATHER,SORTATION_BACKLOG,CUSTOMS_DELAY,WRONG_ADDRESS,EQUIPMENT_FAILURE,HIGH_VOLUME,OTHER" default="TRAFFIC" description="Shown on the summary when Scenario is Delayed." />
+            <property name="delayReasonDetail" type="String" label="Delay notes (optional)" description="Extra context (e.g. when reason is Other)." />
+            <property name="carrierInvestigationEmail" type="String" label="Carrier To address (Lost scenario)" description="Optional. Prefills the To field in the Case Send Email composer when set." />
+            <property name="emailQuickActionApiName" type="String" label="Email quick action API name" default="Case.SendEmail" description="Must be the Case Send Email action (not Global Send Email). Change if your org renamed the action." />
+            <property name="useMailtoFallback" type="Boolean" label="Use mail app fallback if action fails" default="true" description="When enabled, navigation errors fall back to a prefilled mailto draft if Carrier To address is set." />
+            <property name="summaryEtaOverride" type="String" label="ETA override (optional)" description="Free-text or replaces simulated ETA when set." />
+            <property name="summaryDeliveredAtOverride" type="String" label="Delivered at override (Delivered)" description="Free-text delivered time; otherwise simulated timestamp." />
+            <property name="transitHubName" type="String" label="Transit hub (In transit)" description="Optional hub label on the summary." />
+            <property name="customsReferenceOverride" type="String" label="Customs reference (Customs hold)" description="Optional customs or broker reference." />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

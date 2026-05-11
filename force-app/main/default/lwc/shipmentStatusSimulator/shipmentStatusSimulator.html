@@ -1,0 +1,255 @@
+<template>
+    <lightning-card>
+        <div slot="title" class="title-slot">
+            <template if:true={showUrlLogo}>
+                <img
+                    src={urlLogoSrc}
+                    class="carrier-logo"
+                    alt=""
+                    role="presentation"
+                />
+            </template>
+            <template if:true={showDhlLogo}>
+                <svg
+                    class="carrier-logo"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="120"
+                    height="40"
+                    viewBox="0 0 120 40"
+                    role="img"
+                    aria-hidden="true"
+                >
+                    <rect width="120" height="40" rx="4" fill="#FFCC00"></rect>
+                    <text
+                        x="60"
+                        y="26"
+                        text-anchor="middle"
+                        font-family="system-ui,sans-serif"
+                        font-weight="700"
+                        font-size="16"
+                        fill="#D40511"
+                    >
+                        DHL
+                    </text>
+                </svg>
+            </template>
+            <template if:true={showUpsLogo}>
+                <svg
+                    class="carrier-logo"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="120"
+                    height="40"
+                    viewBox="0 0 120 40"
+                    role="img"
+                    aria-hidden="true"
+                >
+                    <rect width="120" height="40" rx="4" fill="#351C15"></rect>
+                    <text
+                        x="60"
+                        y="26"
+                        text-anchor="middle"
+                        font-family="system-ui,sans-serif"
+                        font-weight="700"
+                        font-size="16"
+                        fill="#FFB500"
+                    >
+                        UPS
+                    </text>
+                </svg>
+            </template>
+            <template if:true={showRhenusLogo}>
+                <svg
+                    class="carrier-logo"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="120"
+                    height="40"
+                    viewBox="0 0 120 40"
+                    role="img"
+                    aria-hidden="true"
+                >
+                    <rect width="120" height="40" rx="4" fill="#003978"></rect>
+                    <text
+                        x="60"
+                        y="26"
+                        text-anchor="middle"
+                        font-family="system-ui,sans-serif"
+                        font-weight="700"
+                        font-size="12"
+                        fill="#FFFFFF"
+                    >
+                        Rhenus
+                    </text>
+                </svg>
+            </template>
+            <template if:true={showGenericLogo}>
+                <svg
+                    class="carrier-logo"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="120"
+                    height="40"
+                    viewBox="0 0 120 40"
+                    role="img"
+                    aria-hidden="true"
+                >
+                    <rect width="120" height="40" rx="4" fill="#F3F3F3" stroke="#C9C9C9"></rect>
+                    <path
+                        d="M20 25h55l8-10h12v10h5"
+                        fill="none"
+                        stroke="#706E6B"
+                        stroke-width="2"
+                    ></path>
+                    <circle cx="32" cy="28" r="4" fill="#706E6B"></circle>
+                    <circle cx="78" cy="28" r="4" fill="#706E6B"></circle>
+                </svg>
+            </template>
+            <div class="title-text">
+                <span class="carrier-name">{carrierName}</span>
+                <span class="card-subtitle">Shipment status simulator</span>
+            </div>
+        </div>
+
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <template if:true={contextLoadError}>
+                <div class="slds-m-bottom_small" role="alert">
+                    <lightning-icon icon-name="utility:error" size="small" class="slds-m-right_x-small"></lightning-icon>
+                    <span>Could not load Case data.</span>
+                </div>
+            </template>
+
+            <div class="tracking-row slds-m-bottom_medium">
+                <span class="slds-text-title_caps slds-text-color_weak">Tracking</span>
+                <div class="tracking-value monospace" data-testid="tracking-display">
+                    {effectiveTrackingNumber}
+                </div>
+                <template if:true={trackingIsSimulated}>
+                    <span class="slds-text-body_small slds-text-color_weak sim-hint">Simulated reference (set Case Shipment Tracking Number or Demo tracking)</span>
+                </template>
+            </div>
+
+            <section class="route-panel slds-m-bottom_medium" aria-label="Shipment route">
+                <div class="route-points">
+                    <div class="route-point">
+                        <span class="route-badge route-badge_origin">A</span>
+                        <div class="route-point-body">
+                            <span class="slds-text-title_caps slds-text-color_weak">Start</span>
+                            <span class="route-point-label">{originDisplay}</span>
+                        </div>
+                    </div>
+                    <div class="route-connector" aria-hidden="true">
+                        <svg class="route-svg" viewBox="0 0 320 64" preserveAspectRatio="none">
+                            <path class="route-path" d="M 8 32 L 300 32"></path>
+                            <circle class="route-dot" cx="8" cy="32" r="4"></circle>
+                            <circle class="route-dot route-dot_end" cx="300" cy="32" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="route-point route-point_end">
+                        <span class="route-badge route-badge_dest">B</span>
+                        <div class="route-point-body">
+                            <span class="slds-text-title_caps slds-text-color_weak">Destination</span>
+                            <span class="route-point-label">{destinationLabel}</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="actions slds-m-bottom_medium">
+                <lightning-button
+                    variant="brand"
+                    label={requestButtonLabel}
+                    onclick={handleRequest}
+                    disabled={isRunning}
+                    aria-busy={isRunning}
+                ></lightning-button>
+                <template if:true={isSummary}>
+                    <lightning-button
+                        class="slds-m-left_small"
+                        label="Reset"
+                        onclick={handleReset}
+                    ></lightning-button>
+                </template>
+            </div>
+
+            <template if:true={isRunning}>
+                <div class="slds-m-bottom_medium" aria-live="polite">
+                    <span class="slds-text-title_caps slds-text-color_weak">Carrier response</span>
+                    <ul class="step-list">
+                        <template for:each={displayedSteps} for:item="step">
+                            <li key={step.id} class="step-item">
+                                <span class="step-bullet" aria-hidden="true"></span>
+                                <span class="step-text">{step.text}</span>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+
+            <template if:true={isSummary}>
+                <div class={summaryPanelClass}>
+                    <div class="summary-hero slds-m-bottom_medium">
+                        <div class="summary-hero-icon">
+                            <lightning-icon icon-name={scenarioConfig.iconName} size="small"></lightning-icon>
+                        </div>
+                        <div class="summary-hero-text">
+                            <h2 class="summary-hero-title">{scenarioConfig.headline}</h2>
+                            <p class="summary-hero-sub">{scenarioConfig.subline}</p>
+                        </div>
+                    </div>
+
+                    <dl class="summary-grid">
+                        <template for:each={summaryRows} for:item="row">
+                            <div key={row.id} class="summary-field">
+                                <dt class="summary-field__label">{row.label}</dt>
+                                <dd class="summary-field__value">
+                                    <template if:true={row.isPill}>
+                                        <span class={row.pillClass}>{row.pillText}</span>
+                                    </template>
+                                    <template if:true={row.isDatetime}>
+                                        <lightning-formatted-date-time
+                                            value={row.value}
+                                            year="numeric"
+                                            month="short"
+                                            day="numeric"
+                                            hour="2-digit"
+                                            minute="2-digit"
+                                        ></lightning-formatted-date-time>
+                                    </template>
+                                    <template if:true={row.isMono}>
+                                        <span class="monospace">{row.text}</span>
+                                    </template>
+                                    <template if:true={row.isPlain}>
+                                        <span>{row.text}</span>
+                                    </template>
+                                </dd>
+                            </div>
+                        </template>
+                    </dl>
+
+                    <template if:true={showContactCarrier}>
+                        <div class="summary-actions slds-m-top_medium">
+                            <p class="slds-text-body_small slds-m-bottom_x-small">
+                                Opens the Case Send Email composer with a pre-filled subject and body. If quick action
+                                navigation fails, use the mail app fallback.
+                            </p>
+                            <lightning-button
+                                variant="neutral"
+                                label="Contact carrier"
+                                title="Open Case email composer"
+                                icon-name="utility:email"
+                                onclick={handleContactCarrier}
+                            ></lightning-button>
+                            <template if:true={hasCarrierEmail}>
+                                <lightning-button
+                                    class="slds-m-left_small"
+                                    variant="base"
+                                    label="Open in mail app instead"
+                                    title="Open default mail app fallback"
+                                    onclick={handleContactCarrierMailApp}
+                                ></lightning-button>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
